@@ -1,0 +1,14 @@
+{
+  "name": "ravichander-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static editorial portfolio for Ravichander Venkatareddygari, configured for Cloudflare Workers Static Assets and Cloudflare Pages.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "deploy:pages": "wrangler pages deploy ./public --project-name=ravichander-portfolio"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

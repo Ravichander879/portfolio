@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ravichander Venkatareddygari — Database, ETL &amp; Data Engineering Portfolio</title>
+    <meta name="description" content="Portfolio of Ravichander Venkatareddygari, Assistant System Engineer at TCS specializing in SQL Server, SSIS, ETL workflows, data migration, hash validation, Python, Databricks, and PySpark.">
+    <meta name="keywords" content="Ravichander Venkatareddygari, SQL Server DBA, ETL Developer, SSIS, Data Engineering, Databricks, PySpark, Spark SQL, Delta Lake, TCS, Portfolio">
+    <meta name="author" content="Ravichander Venkatareddygari">
+
+    <!-- Open Graph Metadata -->
+    <meta property="og:title" content="Ravichander Venkatareddygari — Database, ETL &amp; Data Engineering">
+    <meta property="og:description" content="Database and ETL professional at TCS with hands-on experience in SQL Server, SSIS, data migration, hash validation, and modern data engineering.">
+    <meta property="og:type" content="website">
+
+    <!-- Google Fonts: Newsreader (Editorial Serif), Inter (Clean Sans), JetBrains Mono (Technical Spec) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* =====================================================================
+           DESIGN TOKENS — Clean Light Editorial & Minimalist Aesthetic
+           ===================================================================== */
+        :root {
+            --bg-canvas: #FAF9F6;
+            --bg-surface: #FFFFFF;
+            --bg-subtle: #F2EFE9;
+            --bg-pill: #EDE9E0;
+
+            --ink-primary: #161614;
+            --ink-secondary: #484742;
+            --ink-muted: #73716A;
+
+            --accent: #1D4E78;
+            --accent-hover: #153B5C;
+            --accent-soft: rgba(29, 78, 120, 0.08);
+            --status-green: #2B6E4F;
+
+            --border-hairline: #E3DFD6;
+            --border-strong: #C9C3B6;
+
+            --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+            --container-max: 1120px;
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-pill: 999px;
+
+            --shadow-subtle: 0 1px 2px rgba(22, 22, 20, 0.04), 0 8px 24px rgba(22, 22, 20, 0.03);
+            --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* =====================================================================
+           BASE RESET & TYPOGRAPHY
+           ===================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg-canvas);
+            color: var(--ink-primary);
+            font-family: var(--font-sans);
+            font-size: 16px;
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+            color: inherit;
+        }
+
+        ul,
+        dl,
+        dd {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        ::selection {
+            background-color: var(--accent-soft);
+            color: var(--accent);
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--container-max);
+            margin-inline: auto;
+            padding-inline: 28px;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* Skip link for keyboard accessibility */
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 16px;
+            background: var(--ink-primary);
+            color: var(--bg-surface);
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 0.875rem;
+            z-index: 1000;
+            transition: top var(--transition-fast);
+        }
+        .skip-link:focus {
+            top: 16px;
+        }
+
+        /* =====================================================================
+           HEADER & NAVIGATION
+           ===================================================================== */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(250, 249, 246, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            height: 72px;
+        }
+
+        .brand-mark {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+        }
+
+        .brand-monogram {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-strong);
+            background-color: var(--bg-surface);
+            font-family: var(--font-serif);
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: var(--ink-primary);
+            transition: border-color var(--transition-fast), background-color var(--transition-fast);
+        }
+
+        .brand-mark:hover .brand-monogram {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .brand-name {
+            font-size: 0.94rem;
+            color: var(--ink-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .desktop-nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-link {
+            font-size: 0.9rem;
+            color: var(--ink-secondary);
+            position: relative;
+            padding-block: 4px;
+            transition: color var(--transition-fast);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -1px;
+            height: 1.5px;
+            background-color: var(--accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform var(--transition-fast);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--ink-primary);
+        }
+
+        .nav-link.active::after,
+        .nav-link:hover::after {
+            transform: scaleX(1);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-outline-sm {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 14px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            background-color: var(--bg-surface);
+            color: var(--ink-primary);
+            transition: border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+        }
+
+        .btn-outline-sm:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            width: 38px;
+            height: 38px;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            align-items: center;
+            justify-content: center;
+            background-color: var(--bg-surface);
+        }
+
+        /* Mobile Menu Panel */
+        .mobile-nav-panel {
+            display: none;
+            border-top: 1px solid var(--border-hairline);
+            background-color: var(--bg-canvas);
+            padding: 16px 28px 24px;
+        }
+
+        .mobile-nav-panel.open {
+            display: block;
+        }
+
+        .mobile-nav-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .mobile-nav-list a {
+            font-size: 1rem;
+            color: var(--ink-secondary);
+            padding-block: 6px;
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        /* =====================================================================
+           HERO SECTION — Editorial Dossier Intro
+           ===================================================================== */
+        .hero {
+            padding-block: 76px 80px;
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+            gap: 56px;
+            align-items: start;
+        }
+
+        .status-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 12px;
+            border-radius: var(--radius-pill);
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: var(--ink-secondary);
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: var(--status-green);
+            flex-shrink: 0;
+        }
+
+        .location-tag {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--ink-muted);
+            letter-spacing: 0.02em;
+        }
+
+        .hero-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2.65rem, 5.2vw, 4.15rem);
+            font-weight: 400;
+            line-height: 1.05;
+            letter-spacing: -0.025em;
+            margin: 0 0 18px;
+            color: var(--ink-primary);
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .hero-role {
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: var(--ink-primary);
+            margin: 0 0 16px;
+            letter-spacing: -0.01em;
+        }
+
+        .hero-summary {
+            font-size: 1.02rem;
+            color: var(--ink-secondary);
+            line-height: 1.72;
+            margin: 0 0 24px;
+            max-width: 60ch;
+        }
+
+        .target-roles {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 32px;
+        }
+
+        .target-label {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--ink-muted);
+            margin-right: 4px;
+        }
+
+        .role-chip {
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: var(--accent);
+            background-color: var(--accent-soft);
+            padding: 4px 11px;
+            border-radius: var(--radius-sm);
+        }
+
+        .hero-cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 22px;
+            border-radius: var(--radius-sm);
+            background-color: var(--ink-primary);
+            color: var(--bg-surface);
+            font-size: 0.92rem;
+            font-weight: 500;
+            transition: background-color var(--transition-fast), transform var(--transition-fast);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 18px;
+            border-radius: var(--radius-sm);
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            color: var(--ink-primary);
+            font-size: 0.92rem;
+            font-weight: 500;
+            transition: border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        /* Editorial Dossier Spec Card */
+        .spec-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-md);
+            padding: 28px;
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .spec-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 14px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .spec-card-title {
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--ink-muted);
+            margin: 0;
+        }
+
+        .spec-card-id {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--accent);
+        }
+
+        .spec-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .spec-item {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            padding-bottom: 14px;
+            border-bottom: 1px dashed var(--border-hairline);
+        }
+
+        .spec-item:last-child {
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .spec-key {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--ink-muted);
+        }
+
+        .spec-val {
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: var(--ink-primary);
+            line-height: 1.45;
+        }
+
+        .spec-sub {
+            font-size: 0.84rem;
+            color: var(--ink-secondary);
+        }
+
+        /* =====================================================================
+           SHARED SECTION LAYOUT
+           ===================================================================== */
+        .section {
+            padding-block: 80px;
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .section--tinted {
+            background-color: var(--bg-subtle);
+        }
+
+        .section-header {
+            display: grid;
+            grid-template-columns: 180px minmax(0, 1fr);
+            gap: 32px;
+            align-items: baseline;
+            margin-bottom: 44px;
+        }
+
+        .section-index {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        .section-heading {
+            font-family: var(--font-serif);
+            font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+            font-weight: 400;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            margin: 0 0 10px;
+            color: var(--ink-primary);
+        }
+
+        .section-lead {
+            font-size: 1rem;
+            color: var(--ink-secondary);
+            margin: 0;
+            max-width: 62ch;
+        }
+
+        /* =====================================================================
+           01. CORE ENGINEERING DOMAINS
+           ===================================================================== */
+        .domains-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .domain-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-md);
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 18px;
+            transition: border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+        }
+
+        .domain-card:hover {
+            border-color: var(--border-strong);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .domain-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .domain-num {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--ink-muted);
+        }
+
+        .domain-tag {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--accent);
+            background-color: var(--accent-soft);
+            padding: 3px 9px;
+            border-radius: var(--radius-sm);
+        }
+
+        .domain-title {
+            font-family: var(--font-serif);
+            font-size: 1.45rem;
+            font-weight: 400;
+            margin: 8px 0 10px;
+            line-height: 1.25;
+            color: var(--ink-primary);
+        }
+
+        .domain-desc {
+            font-size: 0.94rem;
+            color: var(--ink-secondary);
+            margin: 0;
+            line-height: 1.65;
+        }
+
+        .domain-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-hairline);
+        }
+
+        .mini-tag {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--ink-secondary);
+            background-color: var(--bg-canvas);
+            border: 1px solid var(--border-hairline);
+            padding: 3px 9px;
+            border-radius: var(--radius-sm);
+        }
+
+        /* =====================================================================
+           02. TECHNICAL SKILLS MATRIX
+           ===================================================================== */
+        .skills-filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 28px;
+        }
+
+        .filter-pill {
+            padding: 7px 15px;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--border-strong);
+            background-color: var(--bg-surface);
+            font-size: 0.84rem;
+            font-weight: 500;
+            color: var(--ink-secondary);
+            transition: all var(--transition-fast);
+        }
+
+        .filter-pill:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .filter-pill.active {
+            background-color: var(--ink-primary);
+            border-color: var(--ink-primary);
+            color: var(--bg-surface);
+        }
+
+        .skills-table {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .skill-row {
+            display: grid;
+            grid-template-columns: 270px minmax(0, 1fr);
+            gap: 24px;
+            padding: 22px 28px;
+            border-bottom: 1px solid var(--border-hairline);
+            align-items: start;
+            transition: background-color var(--transition-fast), opacity var(--transition-fast);
+        }
+
+        .skill-row:last-child {
+            border-bottom: none;
+        }
+
+        .skill-row:hover {
+            background-color: rgba(242, 239, 233, 0.45);
+        }
+
+        .skill-row.is-hidden {
+            display: none;
+        }
+
+        .skill-category {
+            font-weight: 600;
+            font-size: 0.94rem;
+            color: var(--ink-primary);
+        }
+
+        .skill-category-meta {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 400;
+            color: var(--ink-muted);
+            margin-top: 3px;
+        }
+
+        .skill-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-item {
+            font-size: 0.86rem;
+            color: var(--ink-primary);
+            background-color: var(--bg-canvas);
+            border: 1px solid var(--border-hairline);
+            padding: 5px 12px;
+            border-radius: var(--radius-sm);
+        }
+
+        /* =====================================================================
+           03. PROFESSIONAL EXPERIENCE
+           ===================================================================== */
+        .experience-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-md);
+            padding: 36px;
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .exp-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            padding-bottom: 24px;
+            margin-bottom: 26px;
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .exp-company {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        .exp-role {
+            font-family: var(--font-serif);
+            font-size: 1.75rem;
+            font-weight: 400;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .exp-period {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            color: var(--ink-secondary);
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-hairline);
+            padding: 6px 13px;
+            border-radius: var(--radius-pill);
+        }
+
+        .exp-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px 32px;
+        }
+
+        .exp-point {
+            position: relative;
+            padding-left: 20px;
+            font-size: 0.94rem;
+            color: var(--ink-secondary);
+            line-height: 1.62;
+        }
+
+        .exp-point::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.62em;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: var(--accent);
+        }
+
+        /* =====================================================================
+           04. EDUCATION & ACHIEVEMENTS
+           ===================================================================== */
+        .credentials-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 0.85fr;
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        .cred-panel {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-md);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .cred-panel-label {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--ink-muted);
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .edu-entry {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed var(--border-hairline);
+        }
+
+        .edu-entry:last-child {
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .edu-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .edu-degree {
+            font-family: var(--font-serif);
+            font-size: 1.32rem;
+            font-weight: 400;
+            color: var(--ink-primary);
+            margin: 0;
+        }
+
+        .edu-score {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--accent);
+            background-color: var(--accent-soft);
+            padding: 3px 10px;
+            border-radius: var(--radius-sm);
+        }
+
+        .edu-school {
+            font-size: 0.94rem;
+            color: var(--ink-secondary);
+        }
+
+        .edu-years {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--ink-muted);
+        }
+
+        .cert-box {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 20px;
+            height: 100%;
+        }
+
+        .cert-issuer {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .cert-title {
+            font-family: var(--font-serif);
+            font-size: 1.55rem;
+            font-weight: 400;
+            line-height: 1.25;
+            margin: 0 0 12px;
+            color: var(--ink-primary);
+        }
+
+        .cert-note {
+            font-size: 0.92rem;
+            color: var(--ink-secondary);
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .cert-badge-footer {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-hairline);
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--ink-muted);
+        }
+
+        /* =====================================================================
+           05. CONTACT & CONNECT
+           ===================================================================== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .contact-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-md);
+            padding: 22px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            transition: border-color var(--transition-fast), transform var(--transition-fast);
+        }
+
+        .contact-card:hover {
+            border-color: var(--border-strong);
+            transform: translateY(-1px);
+        }
+
+        .contact-meta {
+            min-width: 0;
+        }
+
+        .contact-label {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--ink-muted);
+            margin-bottom: 4px;
+        }
+
+        .contact-value {
+            font-size: 0.96rem;
+            font-weight: 500;
+            color: var(--ink-primary);
+            word-break: break-word;
+        }
+
+        .contact-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .icon-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            background-color: var(--bg-canvas);
+            color: var(--ink-primary);
+            transition: all var(--transition-fast);
+        }
+
+        .icon-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .icon-btn.copied {
+            border-color: var(--status-green);
+            color: var(--status-green);
+            background-color: rgba(43, 110, 79, 0.08);
+        }
+
+        /* =====================================================================
+           FOOTER
+           ===================================================================== */
+        .site-footer {
+            padding-block: 36px;
+            background-color: var(--bg-canvas);
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            font-size: 0.85rem;
+            color: var(--ink-muted);
+        }
+
+        .footer-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-links a:hover {
+            color: var(--ink-primary);
+        }
+
+        /* =====================================================================
+           SUBTLE SCROLL REVEAL (Progressive Enhancement)
+           ===================================================================== */
+        .has-js .reveal {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 500ms cubic-bezier(0.22, 1, 0.36, 1), transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .has-js .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            .has-js .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+            *, *::before, *::after {
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* =====================================================================
+           RESPONSIVE BREAKPOINTS
+           ===================================================================== */
+        @media (max-width: 960px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 36px;
+            }
+            .section-header {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                margin-bottom: 32px;
+            }
+            .credentials-grid {
+                grid-template-columns: 1fr;
+            }
+            .exp-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .desktop-nav,
+            .header-actions .btn-outline-sm {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: inline-flex;
+            }
+            .hero {
+                padding-block: 48px 56px;
+            }
+            .section {
+                padding-block: 56px;
+            }
+            .domains-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .skill-row {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                padding: 18px 20px;
+            }
+            .experience-card,
+            .cred-panel,
+            .spec-card,
+            .domain-card {
+                padding: 22px;
+            }
+            .container {
+                padding-inline: 20px;
+            }
+            .brand-name {
+                font-size: 0.86rem;
+                max-width: 210px;
+            }
+        }
+
+        /* =====================================================================
+           PRINT STYLESHEET (Clean PDF / Resume Printout)
+           ===================================================================== */
+        @media print {
+            .site-header,
+            .skills-filter-bar,
+            .contact-actions,
+            .hero-cta-row,
+            .site-footer {
+                display: none !important;
+            }
+            .has-js .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            body {
+                background: #FFFFFF;
+                color: #000000;
+                font-size: 11pt;
+            }
+            .hero,
+            .section {
+                padding-block: 18pt;
+                border-bottom: 1px solid #CCCCCC;
+            }
+            .spec-card,
+            .domain-card,
+            .experience-card,
+            .cred-panel,
+            .skills-table,
+            .contact-card {
+                box-shadow: none;
+                border-color: #CCCCCC;
+                break-inside: avoid;
+            }
+            .skill-row.is-hidden {
+                display: grid !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Sticky Editorial Header -->
+    <header class="site-header" id="top">
+        <div class="container header-inner">
+            <a href="#top" class="brand-mark" aria-label="Ravichander Venkatareddygari Home">
+                <span class="brand-monogram" aria-hidden="true">RV</span>
+                <span class="brand-name">Ravichander Venkatareddygari</span>
+            </a>
+
+            <nav class="desktop-nav" aria-label="Primary Navigation">
+                <a href="#overview" class="nav-link active">Overview</a>
+                <a href="#focus" class="nav-link">Capabilities</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#experience" class="nav-link">Experience</a>
+                <a href="#credentials" class="nav-link">Credentials</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="btn-outline-sm" id="printPortfolioBtn" title="Save or Print as PDF">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                        <rect x="6" y="14" width="12" height="8"></rect>
+                    </svg>
+                    Print / PDF
+                </button>
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNavPanel">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <line x1="4" y1="7" x2="20" y2="7"></line>
+                        <line x1="4" y1="12" x2="20" y2="12"></line>
+                        <line x1="4" y1="17" x2="20" y2="17"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <nav class="mobile-nav-panel" id="mobileNavPanel" aria-label="Mobile Navigation">
+            <div class="mobile-nav-list">
+                <a href="#overview">Overview</a>
+                <a href="#focus">Capabilities</a>
+                <a href="#skills">Skills</a>
+                <a href="#experience">Experience</a>
+                <a href="#credentials">Credentials</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <!-- HERO / OVERVIEW -->
+        <section class="hero" id="overview">
+            <div class="container hero-grid">
+                <div class="hero-intro">
+                    <div class="status-row">
+                        <span class="status-badge">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            Assistant System Engineer &middot; TCS
+                        </span>
+                        <span class="location-tag">Chittoor, Andhra Pradesh, India</span>
+                    </div>
+
+                    <h1 class="hero-title">
+                        Ravichander<br>
+                        <em>Venkatareddygari</em>
+                    </h1>
+
+                    <p class="hero-role">Database, ETL &amp; Data Engineering Professional</p>
+
+                    <p class="hero-summary">
+                        Database and ETL professional at Tata Consultancy Services (TCS) with hands-on experience in SQL-based database operations, data migration, hash validation, and SQL Server Integration Services (SSIS). Skilled in troubleshooting data integration pipelines and familiar with Python, Databricks, PySpark, Spark SQL, and Delta Lake for data processing and analytics.
+                    </p>
+
+                    <div class="target-roles" aria-label="Target Engineering Roles">
+                        <span class="target-label">Target Roles:</span>
+                        <span class="role-chip">SQL Server DBA</span>
+                        <span class="role-chip">ETL Development</span>
+                        <span class="role-chip">Database Development</span>
+                        <span class="role-chip">Data Engineering</span>
+                    </div>
+
+                    <div class="hero-cta-row">
+                        <a href="mailto:ravichander0999@gmail.com" class="btn-primary">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                            </svg>
+                            Email Me
+                        </a>
+                        <a href="https://github.com/Ravichander879" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"></path>
+                            </svg>
+                            GitHub
+                        </a>
+                        <a href="https://www.linkedin.com/in/ravichander-v-5a0abb250/" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"></path>
+                            </svg>
+                            LinkedIn
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Profile Monograph Card -->
+                <aside class="spec-card" aria-label="Profile Summary">
+                    <div class="spec-card-header">
+                        <h2 class="spec-card-title">Profile Dossier</h2>
+                        <span class="spec-card-id">2026</span>
+                    </div>
+                    <dl class="spec-list">
+                        <div class="spec-item">
+                            <dt class="spec-key">Current Position</dt>
+                            <dd class="spec-val">Assistant System Engineer</dd>
+                            <dd class="spec-sub">Tata Consultancy Services (TCS) &middot; Mar 2026 – Present</dd>
+                        </div>
+                        <div class="spec-item">
+                            <dt class="spec-key">Core Production Stack</dt>
+                            <dd class="spec-val">SQL Server, SSIS, ETL Workflows &amp; Hash Validation</dd>
+                        </div>
+                        <div class="spec-item">
+                            <dt class="spec-key">Data &amp; AI Stack</dt>
+                            <dd class="spec-val">Python, Databricks, PySpark, Delta Lake, RAG &amp; LLMs</dd>
+                        </div>
+                        <div class="spec-item">
+                            <dt class="spec-key">Education</dt>
+                            <dd class="spec-val">MCA (CGPA 8.8/10) &middot; BCA (CGPA 7.4/10)</dd>
+                            <dd class="spec-sub">Mohan Babu University &middot; Vijayam Degree College</dd>
+                        </div>
+                        <div class="spec-item">
+                            <dt class="spec-key">Certification</dt>
+                            <dd class="spec-val">Claude Certified Associate – Foundations</dd>
+                            <dd class="spec-sub">Anthropic</dd>
+                        </div>
+                    </dl>
+                </aside>
+            </div>
+        </section>
+
+        <!-- 01. CORE CAPABILITIES -->
+        <section class="section" id="focus">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div class="section-index">01 &mdash; Focus</div>
+                    <div>
+                        <h2 class="section-heading">Core Engineering Capabilities</h2>
+                        <p class="section-lead">
+                            A structured overview of the database operations, ETL reliability workflows, modern data platforms, and AI-enabled application tooling I work with.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="domains-grid">
+                    <article class="domain-card reveal">
+                        <div>
+                            <div class="domain-top">
+                                <span class="domain-num">01 / DATABASE</span>
+                                <span class="domain-tag">Core Practice</span>
+                            </div>
+                            <h3 class="domain-title">SQL Server &amp; Database Integrity</h3>
+                            <p class="domain-desc">
+                                Executing SQL queries, managing database objects, and safeguarding data accuracy across relational databases through structured validation checks and discrepancy analysis.
+                            </p>
+                        </div>
+                        <div class="domain-stack">
+                            <span class="mini-tag">SQL</span>
+                            <span class="mini-tag">SQL Server</span>
+                            <span class="mini-tag">Database Objects</span>
+                            <span class="mini-tag">Data Validation</span>
+                        </div>
+                    </article>
+
+                    <article class="domain-card reveal">
+                        <div>
+                            <div class="domain-top">
+                                <span class="domain-num">02 / ETL &amp; MIGRATION</span>
+                                <span class="domain-tag">Core Practice</span>
+                            </div>
+                            <h3 class="domain-title">SSIS Workflows &amp; Hash Validation</h3>
+                            <p class="domain-desc">
+                                Supporting source-to-target data migrations using SQL Server Integration Services (SSIS). Analyzing control flows, data flows, transformations, and SQL tasks while diagnosing load errors and connectivity bottlenecks.
+                            </p>
+                        </div>
+                        <div class="domain-stack">
+                            <span class="mini-tag">SSIS</span>
+                            <span class="mini-tag">ETL Workflows</span>
+                            <span class="mini-tag">Hash Checking</span>
+                            <span class="mini-tag">Data Migration</span>
+                        </div>
+                    </article>
+
+                    <article class="domain-card reveal">
+                        <div>
+                            <div class="domain-top">
+                                <span class="domain-num">03 / LAKEHOUSE</span>
+                                <span class="domain-tag">Data Engineering</span>
+                            </div>
+                            <h3 class="domain-title">Python, Spark &amp; Delta Lake</h3>
+                            <p class="domain-desc">
+                                Building analytical familiarity across distributed data processing stacks—combining Python and Data Structures &amp; Algorithms with Databricks, PySpark, Spark SQL, and Delta Lake.
+                            </p>
+                        </div>
+                        <div class="domain-stack">
+                            <span class="mini-tag">Python</span>
+                            <span class="mini-tag">Databricks</span>
+                            <span class="mini-tag">PySpark</span>
+                            <span class="mini-tag">Spark SQL</span>
+                            <span class="mini-tag">Delta Lake</span>
+                        </div>
+                    </article>
+
+                    <article class="domain-card reveal">
+                        <div>
+                            <div class="domain-top">
+                                <span class="domain-num">04 / GEN AI &amp; WEB</span>
+                                <span class="domain-tag">Applied Tech</span>
+                            </div>
+                            <h3 class="domain-title">RAG Systems &amp; Web APIs</h3>
+                            <p class="domain-desc">
+                                Exploring modern AI and web integrations spanning Large Language Models, Retrieval-Augmented Generation (RAG), vector embeddings, semantic search, REST APIs, React, Next.js, and the OpenAI API.
+                            </p>
+                        </div>
+                        <div class="domain-stack">
+                            <span class="mini-tag">LLMs &amp; RAG</span>
+                            <span class="mini-tag">Semantic Search</span>
+                            <span class="mini-tag">React &amp; Next.js</span>
+                            <span class="mini-tag">REST APIs</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02. TECHNICAL SKILLS -->
+        <section class="section section--tinted" id="skills">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div class="section-index">02 &mdash; Stack</div>
+                    <div>
+                        <h2 class="section-heading">Technical Skills Matrix</h2>
+                        <p class="section-lead">
+                            Filter by domain to inspect technologies across databases, ETL pipelines, distributed analytics, AI, and web development.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="skills-filter-bar reveal" role="tablist" aria-label="Filter Technical Skills">
+                    <button type="button" class="filter-pill active" data-skill-filter="all" role="tab" aria-selected="true">All Domains (7)</button>
+                    <button type="button" class="filter-pill" data-skill-filter="database-etl" role="tab" aria-selected="false">Database &amp; ETL</button>
+                    <button type="button" class="filter-pill" data-skill-filter="data-eng" role="tab" aria-selected="false">Data Engineering</button>
+                    <button type="button" class="filter-pill" data-skill-filter="ai-web" role="tab" aria-selected="false">GenAI &amp; Web</button>
+                    <button type="button" class="filter-pill" data-skill-filter="foundations" role="tab" aria-selected="false">Programming &amp; VCS</button>
+                </div>
+
+                <div class="skills-table reveal" id="skillsTable">
+                    <div class="skill-row" data-group="database-etl">
+                        <div class="skill-category">
+                            Database Technologies
+                            <span class="skill-category-meta">Relational &amp; Integrity</span>
+                        </div>
+                        <div class="skill-pills">
+                            <span class="skill-item">SQL</span>
+                            <span class="skill-item">SQL Server</span>
+                            <span class="skill-item">Database Management</span>
+                            <span class="skill-item">Database Objects</span>
+                            <span class="skill-item">Data Validation</span>
+                            <span class="skill-item">Data Integrity</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-row" data-group="database-etl">
+                        <div class="skill-category">
+                            ETL &amp; Data Integration
+                            <span class="skill-category-meta">Migration &amp; Diagnostics</span>
+                        </div>
+                        <div class="skill-pills">
+                            <span class="skill-item">SQL Server Integration Services (SSIS)</span>
+                            <span class="skill-item">ETL Workflows</span>
+                            <span class="skill-item">Data Migration</span>
+                            <span class="skill-item">Hash Checking</span>
+                            <span class="skill-item">Data Flow Troubleshooting</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-row" data-group="data-eng">
+                        <div class="skill-category">
+                            Data Engineering
+                            <span class="skill-category-meta">Lakehouse &amp; Distributed Spark</span>
+                        </div>
+                        <div class="skill-pills">
+                            <span class="skill-item">Databricks</span>
+                            <span class="skill-item">PySpark</span>
+                            <span class="skill-item">Spark SQL</span>
+                            <span class="skill-item">Delta Lake</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-row" data-group="foundations">
+                        <div class="skill-category">
+                            Programming Languages
+                            <span class="skill-category-meta">Core Problem Solving</span>
+                        </div>
+                        <div class="skill-pills">
+                            <span class="skill-item">Python</span>
+                            <span class="skill-item">Data Structures and Algorithms (DSA)</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-row" data-group="ai-web">
+                        <div class="skill-category">
+                            Generative AI
+                            <span class="skill-category-meta">Retrieval &amp; Embeddings</span>
+                        </div>
+                        <div class="skill-pills">
+                            <span class="skill-item">Large Language Models (LLMs)</span>
+                            <span class="skill-item">Retrieval-Augmented Generation (RAG)</span>
+                            <span class="skill-item">Vector Embeddings</span>
+                            <span class="skill-item">Semantic Search</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-row" data-group="ai-web">
+                        <div class="skill-category">
+                            Web Technologies &amp; APIs
+                            <span class="skill-category-meta">Frontend &amp; Integration</span>
+                        </div>
+                        <div class="skill-pills">
+                            <span class="skill-item">React</span>
+                            <span class="skill-item">Next.js</span>
+                            <span class="skill-item">REST APIs</span>
+                            <span class="skill-item">OpenAI API</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-row" data-group="foundations">
+                        <div class="skill-category">
+                            Version Control
+                            <span class="skill-category-meta">Collaboration &amp; History</span>
+                        </div>
+                        <div class="skill-pills">
+                            <span class="skill-item">Git</span>
+                            <span class="skill-item">GitHub</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03. PROFESSIONAL EXPERIENCE -->
+        <section class="section" id="experience">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div class="section-index">03 &mdash; Experience</div>
+                    <div>
+                        <h2 class="section-heading">Professional Experience</h2>
+                        <p class="section-lead">
+                            Delivering reliable database management, ETL workflow support, and data integrity validation in enterprise environments.
+                        </p>
+                    </div>
+                </div>
+
+                <article class="experience-card reveal">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-company">Tata Consultancy Services (TCS)</div>
+                            <h3 class="exp-role">Assistant System Engineer</h3>
+                        </div>
+                        <span class="exp-period">March 2026 &ndash; Present</span>
+                    </div>
+
+                    <ul class="exp-list">
+                        <li class="exp-point">Perform SQL-based database management and data processing activities.</li>
+                        <li class="exp-point">Support data migration between source and target systems.</li>
+                        <li class="exp-point">Conduct hash checking and data validation to verify data integrity and identify potential migration discrepancies.</li>
+                        <li class="exp-point">Work with SQL Server Integration Services (SSIS) packages to support ETL processes and data integration workflows.</li>
+                        <li class="exp-point">Analyze SSIS control flows and data flows involving source components, transformations, SQL tasks, and destination components.</li>
+                        <li class="exp-point">Troubleshoot data loading issues, database connectivity problems, and data flow errors.</li>
+                        <li class="exp-point">Execute SQL queries and work with database objects to support data processing and migration activities.</li>
+                        <li class="exp-point">Investigate data discrepancies and collaborate with team members to support accurate and reliable data loads.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- 04. EDUCATION & ACHIEVEMENTS -->
+        <section class="section section--tinted" id="credentials">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div class="section-index">04 &mdash; Credentials</div>
+                    <div>
+                        <h2 class="section-heading">Education &amp; Certifications</h2>
+                        <p class="section-lead">
+                            Academic grounding in computer applications paired with formal foundational AI certification.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="credentials-grid">
+                    <!-- Education Column -->
+                    <div class="cred-panel reveal">
+                        <div class="cred-panel-label">Academic Background</div>
+
+                        <div class="edu-entry">
+                            <div class="edu-top">
+                                <h3 class="edu-degree">Master of Computer Applications (MCA)</h3>
+                                <span class="edu-score">CGPA: 8.8 / 10</span>
+                            </div>
+                            <div class="edu-school">Mohan Babu University, Tirupati, Andhra Pradesh</div>
+                            <div class="edu-years">2023 &ndash; 2025</div>
+                        </div>
+
+                        <div class="edu-entry">
+                            <div class="edu-top">
+                                <h3 class="edu-degree">Bachelor of Computer Applications (BCA)</h3>
+                                <span class="edu-score">CGPA: 7.4 / 10</span>
+                            </div>
+                            <div class="edu-school">Vijayam Science and Arts Degree College, Chittoor, Andhra Pradesh</div>
+                            <div class="edu-years">2020 &ndash; 2023</div>
+                        </div>
+                    </div>
+
+                    <!-- Certification / Achievement Column -->
+                    <div class="cred-panel reveal">
+                        <div class="cred-panel-label">Certification &amp; Achievement</div>
+                        <div class="cert-box">
+                            <div>
+                                <div class="cert-issuer">Anthropic</div>
+                                <h3 class="cert-title">Claude Certified Associate &ndash; Foundations</h3>
+                                <p class="cert-note">
+                                    Recognized foundational certification covering practical AI workflows, prompt architecture, and reliable use of Anthropic&rsquo;s Claude models.
+                                </p>
+                            </div>
+                            <div class="cert-badge-footer">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="12" cy="8" r="6"></circle>
+                                    <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                                </svg>
+                                Verified Achievement
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 05. CONTACT & LINKS -->
+        <section class="section" id="contact">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div class="section-index">05 &mdash; Contact</div>
+                    <div>
+                        <h2 class="section-heading">Get in Touch</h2>
+                        <p class="section-lead">
+                            Open to connecting on SQL Server DBA, ETL Development, Database Development, and Data Engineering opportunities.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-card reveal">
+                        <div class="contact-meta">
+                            <div class="contact-label">Email Address</div>
+                            <div class="contact-value">ravichander0999@gmail.com</div>
+                        </div>
+                        <div class="contact-actions">
+                            <button type="button" class="icon-btn copy-btn" data-copy="ravichander0999@gmail.com" aria-label="Copy email address">Copy</button>
+                            <a href="mailto:ravichander0999@gmail.com" class="icon-btn">Send</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-card reveal">
+                        <div class="contact-meta">
+                            <div class="contact-label">Phone</div>
+                            <div class="contact-value">+91 6304647973</div>
+                        </div>
+                        <div class="contact-actions">
+                            <button type="button" class="icon-btn copy-btn" data-copy="+91 6304647973" aria-label="Copy phone number">Copy</button>
+                            <a href="tel:+916304647973" class="icon-btn">Call</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-card reveal">
+                        <div class="contact-meta">
+                            <div class="contact-label">GitHub</div>
+                            <div class="contact-value">github.com/Ravichander879</div>
+                        </div>
+                        <div class="contact-actions">
+                            <a href="https://github.com/Ravichander879" target="_blank" rel="noopener noreferrer" class="icon-btn">Profile &rarr;</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-card reveal">
+                        <div class="contact-meta">
+                            <div class="contact-label">LinkedIn</div>
+                            <div class="contact-value">linkedin.com/in/ravichander-v-5a0abb250</div>
+                        </div>
+                        <div class="contact-actions">
+                            <a href="https://www.linkedin.com/in/ravichander-v-5a0abb250/" target="_blank" rel="noopener noreferrer" class="icon-btn">Connect &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>&copy; <span id="yearSpan">2026</span> Ravichander Venkatareddygari &middot; Chittoor, Andhra Pradesh, India</div>
+            <div class="footer-links">
+                <a href="https://github.com/Ravichander879" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.linkedin.com/in/ravichander-v-5a0abb250/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="#top">Back to top &uarr;</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // Progressive enhancement flag so content remains visible if JS is disabled
+            document.documentElement.classList.add('has-js');
+
+            // 1. Dynamic footer year (keeps 2026 minimum)
+            var yearSpan = document.getElementById('yearSpan');
+            if (yearSpan) {
+                var currentYear = new Date().getFullYear();
+                yearSpan.textContent = String(Math.max(2026, currentYear));
+            }
+
+            // 2. Mobile navigation drawer toggle
+            var mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            var mobileNavPanel = document.getElementById('mobileNavPanel');
+            if (mobileMenuBtn && mobileNavPanel) {
+                mobileMenuBtn.addEventListener('click', function () {
+                    var isOpen = mobileNavPanel.classList.toggle('open');
+                    mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+                });
+
+                mobileNavPanel.querySelectorAll('a').forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        mobileNavPanel.classList.remove('open');
+                        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                    });
+                });
+            }
+
+            // 3. Print / Save PDF action
+            var printBtn = document.getElementById('printPortfolioBtn');
+            if (printBtn) {
+                printBtn.addEventListener('click', function () {
+                    window.print();
+                });
+            }
+
+            // 4. Interactive technical skills filter
+            var filterPills = document.querySelectorAll('[data-skill-filter]');
+            var skillRows = document.querySelectorAll('#skillsTable .skill-row');
+
+            filterPills.forEach(function (pill) {
+                pill.addEventListener('click', function () {
+                    var targetGroup = pill.getAttribute('data-skill-filter');
+
+                    filterPills.forEach(function (btn) {
+                        btn.classList.remove('active');
+                        btn.setAttribute('aria-selected', 'false');
+                    });
+                    pill.classList.add('active');
+                    pill.setAttribute('aria-selected', 'true');
+
+                    skillRows.forEach(function (row) {
+                        var group = row.getAttribute('data-group');
+                        if (targetGroup === 'all' || group === targetGroup) {
+                            row.classList.remove('is-hidden');
+                        } else {
+                            row.classList.add('is-hidden');
+                        }
+                    });
+                });
+            });
+
+            // 5. One-click copy for Email and Phone with fallback
+            function copyText(text, button) {
+                var originalLabel = button.textContent;
+                function showCopied() {
+                    button.textContent = 'Copied';
+                    button.classList.add('copied');
+                    setTimeout(function () {
+                        button.textContent = originalLabel;
+                        button.classList.remove('copied');
+                    }, 1800);
+                }
+
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(text).then(showCopied).catch(function () {
+                        fallbackCopy(text, showCopied);
+                    });
+                } else {
+                    fallbackCopy(text, showCopied);
+                }
+            }
+
+            function fallbackCopy(text, onSuccess) {
+                var textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.setAttribute('readonly', '');
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                try {
+                    if (document.execCommand('copy')) {
+                        onSuccess();
+                    }
+                } catch (err) {
+                    // Silent fallback if clipboard access is blocked
+                }
+                document.body.removeChild(textarea);
+            }
+
+            document.querySelectorAll('.copy-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var value = btn.getAttribute('data-copy');
+                    if (value) {
+                        copyText(value, btn);
+                    }
+                });
+            });
+
+            // 6. Scroll spy for desktop navigation links
+            var navLinks = document.querySelectorAll('.desktop-nav .nav-link');
+            var observedSections = [];
+            navLinks.forEach(function (link) {
+                var id = link.getAttribute('href').replace('#', '');
+                var el = document.getElementById(id);
+                if (el) {
+                    observedSections.push({ id: id, el: el, link: link });
+                }
+            });
+
+            function updateActiveNav() {
+                var scrollPos = window.scrollY + 130;
+                var currentId = observedSections.length ? observedSections[0].id : '';
+                for (var i = 0; i < observedSections.length; i++) {
+                    if (observedSections[i].el.offsetTop <= scrollPos) {
+                        currentId = observedSections[i].id;
+                    }
+                }
+                observedSections.forEach(function (item) {
+                    item.link.classList.toggle('active', item.id === currentId);
+                });
+            }
+
+            window.addEventListener('scroll', updateActiveNav, { passive: true });
+            updateActiveNav();
+
+            // 7. Gentle scroll reveal animations (with print & anchor safety)
+            var revealEls = document.querySelectorAll('.reveal');
+            function revealAll() {
+                revealEls.forEach(function (el) {
+                    el.classList.add('is-visible');
+                });
+            }
+
+            window.addEventListener('beforeprint', revealAll);
+
+            if ('IntersectionObserver' in window) {
+                var revealObserver = new IntersectionObserver(function (entries, observer) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.02, rootMargin: '0px 0px -10px 0px' });
+
+                revealEls.forEach(function (el) {
+                    revealObserver.observe(el);
+                });
+            } else {
+                revealAll();
+            }
+        })();
+    </script>
+</body>
+</html>
